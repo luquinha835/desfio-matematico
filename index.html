@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Desafio Matemático</title>
+
+<style>
+body{
+font-family:Arial;
+text-align:center;
+background:linear-gradient(135deg,#1e3c72,#2a5298);
+color:white;
+}
+
+.game{
+margin-top:100px;
+}
+
+#question{
+font-size:40px;
+margin:20px;
+}
+
+input{
+font-size:25px;
+padding:10px;
+width:120px;
+text-align:center;
+}
+
+button{
+font-size:20px;
+padding:10px 20px;
+margin-top:10px;
+cursor:pointer;
+}
+
+#score{
+font-size:25px;
+margin-top:20px;
+}
+
+#timer{
+font-size:25px;
+color:yellow;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+<h1>🧠 Desafio Matemático</h1>
+
+<div id="timer">Tempo: 10</div>
+
+<div id="question"></div>
+
+<input id="answer" type="number">
+
+<br>
+
+<button onclick="check()">Responder</button>
+
+<div id="result"></div>
+
+<div id="score">Pontuação: 0</div>
+
+</div>
+
+<script>
+
+let num1, num2, operator;
+let correctAnswer;
+let score = 0;
+let time = 10;
+let timer;
+
+function newQuestion(){
+
+const ops = ["+","-","*","/"];
+
+num1 = Math.floor(Math.random()*20)+1;
+num2 = Math.floor(Math.random()*20)+1;
+
+operator = ops[Math.floor(Math.random()*ops.length)];
+
+if(operator === "+") correctAnswer = num1 + num2;
+if(operator === "-") correctAnswer = num1 - num2;
+if(operator === "*") correctAnswer = num1 * num2;
+if(operator === "/"){
+correctAnswer = Math.floor(num1);
+num2 = Math.floor(Math.random()*9)+1;
+num1 = correctAnswer * num2;
+correctAnswer = num1 / num2;
+}
+
+document.getElementById("question").innerText =
+num1 + " " + operator + " " + num2 + " = ?";
+
+document.getElementById("answer").value = "";
+
+time = 10;
+
+}
+
+function check(){
+
+let user = Number(document.getElementById("answer").value);
+
+if(user === correctAnswer){
+score++;
+document.getElementById("result").innerText="✅ Correto!";
+}
+else{
+document.getElementById("result").innerText="❌ Errado! Era "+correctAnswer;
+}
+
+document.getElementById("score").innerText="Pontuação: "+score;
+
+newQuestion();
+}
+
+function startTimer(){
+
+timer = setInterval(function(){
+
+time--;
+
+document.getElementById("timer").innerText="Tempo: "+time;
+
+if(time <= 0){
+
+document.getElementById("result").innerText="⏰ Tempo acabou!";
+
+newQuestion();
+
+}
+
+},1000);
+
+}
+
+newQuestion();
+startTimer();
+
+</script>
+
+</body>
+</html>
